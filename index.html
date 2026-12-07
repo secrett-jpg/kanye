@@ -1,269 +1,396 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kanyummy | Online Food Delivery System</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Student Portal</title>
+  <!-- Header Navigation -->
+  <header>
+    <div class="container navbar">
+      <a href="#home" class="logo" onclick="showSection('home')">
+        <span>🍔</span> Kanyummy
+      </a>
 
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- My CSS -->
-    <link rel="stylesheet" href="style.css">
-</head>
-
-<body>
-
-<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-    <div class="container">
-
-        <a class="navbar-brand" href="#">Student Portal</a>
-
-        <button class="navbar-toggler" type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#navbarMenu"
-            aria-controls="navbarMenu"
-            aria-expanded="false"
-            aria-label="Toggle navigation">
-
-            <span class="navbar-toggler-icon"></span>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <button class="nav-btn active" data-target="home" onclick="showSection('home')">Home</button>
+        <button class="nav-btn" data-target="menu" onclick="showSection('menu')">Menu</button>
+        <button class="nav-btn" data-target="checkout" onclick="showSection('checkout')">
+          Cart (<span id="navCartCount">0</span>)
         </button>
+        <button class="nav-btn" data-target="records" onclick="showSection('records')">Orders &amp; Admin</button>
+        <button class="nav-btn" data-target="about" onclick="showSection('about')">About / Help</button>
+      </nav>
 
-        <div class="collapse navbar-collapse" id="navbarMenu">
-
-            <ul class="navbar-nav ms-auto">
-                <li class="nav-item">
-                    <a class="nav-link active" href="#home">Home</a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="#announcements">Announcements</a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="#subjects">Subjects</a>
-                </li>
-
-                <li class="nav-item">
-                    <a class="nav-link" href="#register">Register</a>
-                </li>
-            </ul>
-
-        </div>
+      <div class="auth-area" id="authHeaderArea">
+        <!-- Rendered dynamically via JS -->
+      </div>
     </div>
-</nav>
+  </header>
 
+  <main class="container">
 
-<!-- MAIN DASHBOARD -->
-<div class="container my-4" id="home">
+    <!-- ==================== 1. HOME SECTION ==================== -->
+    <section id="sec-home" class="page-section active">
+      <div class="hero">
+        <h1>Craving Something Delicious? Order with Kanyummy!</h1>
+        <p>
+          Freshly cooked Filipino favorites, crispy burgers, cheesy pizzas, and refreshing drinks delivered straight to your doorstep.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="showSection('menu')">Browse Food Menu</button>
+          <button class="btn btn-outline" onclick="openAuthModal('login')">Customer / Admin Log In</button>
+          <button class="btn btn-secondary" onclick="showSection('records')">Track Saved Orders</button>
+        </div>
+      </div>
 
-    <h2>Welcome to Student Portal!</h2>
-    <p class="text-muted">Your school information in one place.</p>
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>1. Pick Your Meals</h3>
+          <p>Browse our food categories with real dish photos, check stock availability, and add items to your cart.</p>
+        </div>
+        <div class="info-card">
+          <h3>2. Place Your Order</h3>
+          <p>Fill out your delivery address, contact number, and payment method with instant form validation.</p>
+        </div>
+        <div class="info-card">
+          <h3>3. Track &amp; Manage</h3>
+          <p>Customers can view, edit, or cancel pending orders; Admins can update order status and manage the menu.</p>
+        </div>
+      </div>
 
-    <div class="row g-4">
+      <h2 class="section-title">Popular Student Favorites</h2>
+      <div class="menu-grid" id="featuredMenuGrid"></div>
+    </section>
 
-        <!-- ANNOUNCEMENTS -->
-        <div class="col-lg-4 col-md-6" id="announcements">
+    <!-- ==================== 2. MENU / LISTINGS SECTION ==================== -->
+    <section id="sec-menu" class="page-section">
+      <h2 class="section-title">Kanyummy Food Menu</h2>
 
-            <div class="card h-100 shadow-sm">
+      <div class="filter-bar">
+        <input type="text" id="menuSearchInput" placeholder="Search food name..." oninput="renderMenu()" aria-label="Search food" />
+        <select id="menuCategoryFilter" onchange="renderMenu()" aria-label="Filter by category">
+          <option value="All">All Categories</option>
+          <option value="Rice Meals">Rice Meals</option>
+          <option value="Burgers & Pizza">Burgers &amp; Pizza</option>
+          <option value="Snacks & Sides">Snacks &amp; Sides</option>
+          <option value="Drinks & Desserts">Drinks &amp; Desserts</option>
+        </select>
+        <button class="btn btn-primary" onclick="showSection('checkout')">
+          Go to Cart (<span id="menuCartCount">0</span>)
+        </button>
+      </div>
 
-                <div class="card-header bg-primary text-white">
-                    Announcements
-                </div>
+      <div class="menu-grid" id="fullMenuGrid"></div>
+    </section>
 
-                <div class="card-body">
+    <!-- ==================== 3. CART & CHECKOUT SECTION ==================== -->
+    <section id="sec-checkout" class="page-section">
+      <h2 class="section-title">Your Cart &amp; Checkout Form</h2>
 
-                    <h5>School Reminder</h5>
-                    <p>Classes will start at 8:00 AM.</p>
+      <div class="checkout-layout">
+        <!-- Left: Cart Items -->
+        <div class="box">
+          <h3>Selected Food Items</h3>
+          <div id="cartItemsContainer"></div>
 
-                    <hr>
+          <div class="summary-box">
+            <div class="summary-row">
+              <span>Subtotal:</span>
+              <span id="cartSubtotal">₱0.00</span>
+            </div>
+            <div class="summary-row">
+              <span>Delivery Fee:</span>
+              <span id="cartDeliveryFee">₱0.00</span>
+            </div>
+            <div class="summary-row total">
+              <span>Total Amount:</span>
+              <span id="cartTotal">₱0.00</span>
+            </div>
+          </div>
 
-                    <h5>Enrollment</h5>
-                    <p>Registration is now open for students.</p>
+          <div class="cart-actions">
+            <button class="btn btn-secondary btn-sm" onclick="showSection('menu')">+ Add More Food</button>
+            <button class="btn btn-danger btn-sm" onclick="clearCart()">Clear Cart</button>
+          </div>
+        </div>
 
-                    <hr>
-
-                    <h5>Examination</h5>
-                    <p>Prepare for your upcoming examinations.</p>
-
-                </div>
+        <!-- Right: Delivery Form -->
+        <div class="box">
+          <h3>Delivery Information</h3>
+          <form id="checkoutForm" novalidate onsubmit="handleOrderSubmit(event)">
+            <div class="form-group">
+              <label for="custName">Full Name *</label>
+              <input type="text" id="custName" placeholder="e.g., Juan Dela Cruz" required />
+              <div class="error-text" id="errCustName"></div>
             </div>
 
-        </div>
-
-        <div class="col-lg-4 col-md-6">
-
-            <div class="card h-100 shadow-sm">
-
-                <div class="card-header bg-success text-white">
-                    Student Profile
-                </div>
-
-                <div class="card-body text-center">
-
-                    <img src="https://via.placeholder.com/100"
-                        class="rounded-circle mb-3"
-                        alt="Student profile picture">
-
-                    <h5>Sean Kanye E. Aviso</h5>
-
-                    <p>BS Information Systems</p>
-                    <p>Year Level: 1st Year</p>
-                    <p>Student ID: 2026-001</p>
-
-                </div>
+            <div class="form-group">
+              <label for="custPhone">Mobile Number (11 digits) *</label>
+              <input type="tel" id="custPhone" placeholder="e.g., 09171234567" required />
+              <div class="error-text" id="errCustPhone"></div>
             </div>
 
-        </div>
-
-        <div class="col-lg-4 col-md-12" id="subjects">
-
-            <div class="card h-100 shadow-sm">
-
-                <div class="card-header bg-warning">
-                    My Subjects
-                </div>
-
-                <div class="card-body">
-
-                    <ul class="list-group">
-
-                        <li class="list-group-item">
-                            Introduction to Computing
-                        </li>
-
-                        <li class="list-group-item">
-                            Web Development
-                        </li>
-
-                        <li class="list-group-item">
-                            Mathematics
-                        </li>
-
-                        <li class="list-group-item">
-                            Programming 1
-                        </li>
-
-                        <li class="list-group-item">
-                            Computer Fundamentals
-                        </li>
-
-                    </ul>
-
-                </div>
+            <div class="form-group">
+              <label for="custAddress">Complete Delivery Address *</label>
+              <textarea id="custAddress" rows="3" placeholder="House/Unit No., Street, Barangay, City" required></textarea>
+              <div class="error-text" id="errCustAddress"></div>
             </div>
 
+            <div class="form-group">
+              <label for="paymentMethod">Payment Method (Simulated) *</label>
+              <select id="paymentMethod" required>
+                <option value="">-- Select Payment Method --</option>
+                <option value="Cash on Delivery (COD)">Cash on Delivery (COD)</option>
+                <option value="GCash (Simulated)">GCash (Simulated)</option>
+                <option value="Maya (Simulated)">Maya (Simulated)</option>
+                <option value="Credit / Debit Card (Simulated)">Credit / Debit Card (Simulated)</option>
+              </select>
+              <div class="error-text" id="errPaymentMethod"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="orderNotes">Delivery Notes (Optional)</label>
+              <input type="text" id="orderNotes" placeholder="e.g., Extra gravy, near the blue gate" />
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Place Order Now</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. ORDER CONFIRMATION SUMMARY ==================== -->
+    <section id="sec-confirmation" class="page-section">
+      <div class="receipt-card" id="confirmationContent"></div>
+    </section>
+
+    <!-- ==================== 5. RECORDS & ADMIN MANAGEMENT ==================== -->
+    <section id="sec-records" class="page-section">
+      <h2 class="section-title" id="recordsSectionHeading">Saved Orders &amp; Records Management</h2>
+
+      <div id="roleNoticeBanner" class="box role-notice"></div>
+
+      <!-- Admin Menu Management Panel (Only visible to Admin) -->
+      <div id="adminMenuPanel" class="box admin-panel hidden">
+        <div class="panel-header">
+          <div>
+            <h3>Admin Menu Management</h3>
+            <p class="muted-text">Add new dishes, update prices/stock, or remove items from Kanyummy.</p>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="toggleAddDishForm()">+ Add New Dish</button>
         </div>
 
+        <form id="adminDishForm" class="admin-dish-form hidden" onsubmit="handleSaveDish(event)">
+          <input type="hidden" id="editDishId" />
+          <div class="admin-form-grid">
+            <div class="form-group">
+              <label for="dishName">Dish Name *</label>
+              <input type="text" id="dishName" required placeholder="e.g., Beef Tapa Silog" />
+            </div>
+            <div class="form-group">
+              <label for="dishCategory">Category *</label>
+              <select id="dishCategory" required>
+                <option value="Rice Meals">Rice Meals</option>
+                <option value="Burgers & Pizza">Burgers &amp; Pizza</option>
+                <option value="Snacks & Sides">Snacks &amp; Sides</option>
+                <option value="Drinks & Desserts">Drinks &amp; Desserts</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="dishPrice">Price (₱) *</label>
+              <input type="number" id="dishPrice" min="1" step="0.01" required placeholder="120" />
+            </div>
+            <div class="form-group">
+              <label for="dishStock">Available Stock *</label>
+              <input type="number" id="dishStock" min="0" required placeholder="15" />
+            </div>
+            <div class="form-group full-span">
+              <label for="dishImage">Food Photo URL *</label>
+              <input type="url" id="dishImage" required placeholder="https://images.unsplash.com/..." />
+            </div>
+            <div class="form-group full-span">
+              <label for="dishDesc">Short Description *</label>
+              <input type="text" id="dishDesc" required placeholder="Delicious meal description..." />
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-success btn-sm">Save Dish</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="resetDishForm()">Cancel</button>
+          </div>
+        </form>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Photo</th>
+                <th>Dish Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminMenuTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Orders Search & Filter -->
+      <div class="box">
+        <h3>Order Transaction Records</h3>
+        <div class="filter-bar">
+          <input type="text" id="orderSearchInput" placeholder="Search Reference No. or Customer Name..." oninput="renderOrdersTable()" />
+          <select id="orderStatusFilter" onchange="renderOrdersTable()">
+            <option value="All">All Statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="Preparing">Preparing</option>
+            <option value="Out for Delivery">Out for Delivery</option>
+            <option value="Delivered">Delivered</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+          <button class="btn btn-secondary btn-sm" onclick="resetDemoData()">Reset Default Demo Data</button>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Reference No.</th>
+                <th>Date &amp; Time</th>
+                <th>Customer</th>
+                <th>Items Ordered</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. ABOUT / HELP SECTION ==================== -->
+    <section id="sec-about" class="page-section">
+      <div class="box about-box">
+        <h2 class="section-title">About Kanyummy &amp; User Guide</h2>
+        <p class="about-intro">
+          <strong>Kanyummy</strong> is a responsive front-end Online Food Delivery Website System built using pure HTML5, CSS3, and Vanilla JavaScript. It demonstrates complete transaction workflows, input validation, role-based access (Customer &amp; Admin), and persistent client-side storage via <code>localStorage</code>.
+        </p>
+
+        <h3>Demo Login Credentials</h3>
+        <div class="info-grid">
+          <div class="info-card">
+            <h4>Customer Account</h4>
+            <p><strong>Email:</strong> customer@kanyummy.com</p>
+            <p><strong>Password:</strong> customer123</p>
+            <p class="muted-small">Can place orders, view order history, edit delivery info while Pending, and cancel orders.</p>
+          </div>
+          <div class="info-card">
+            <h4>Admin Account</h4>
+            <p><strong>Email:</strong> admin@kanyummy.com</p>
+            <p><strong>Password:</strong> admin123</p>
+            <p class="muted-small">Can view all orders, change order statuses, delete order records, and manage menu items.</p>
+          </div>
+        </div>
+
+        <h3>How to Use the System</h3>
+        <ol class="guide-list">
+          <li><strong>Log In:</strong> Click the <em>Log In</em> button in the top navigation bar to sign in as a Customer, Admin, or register a new Customer account.</li>
+          <li><strong>Add Food to Cart:</strong> Go to the <em>Menu</em> page, filter by category or search by name, and click <em>Add to Cart</em>.</li>
+          <li><strong>Checkout:</strong> Open the <em>Cart</em> tab, adjust item quantities, fill in valid delivery details, and click <em>Place Order Now</em>.</li>
+          <li><strong>Confirmation &amp; Records:</strong> View your generated Reference Number (e.g., <code>KNY-2026-1001</code>) and manage saved records in <em>Orders &amp; Admin</em>.</li>
+        </ol>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== AUTHENTICATION MODAL ==================== -->
+  <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="authModalTitle">Kanyummy Account Login</h3>
+        <button class="close-modal" onclick="closeAuthModal()" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="tab-buttons">
+        <button class="tab-btn active" id="tabCustomerLogin" onclick="switchAuthTab('customer')">Customer Login</button>
+        <button class="tab-btn" id="tabAdminLogin" onclick="switchAuthTab('admin')">Admin Login</button>
+        <button class="tab-btn" id="tabRegister" onclick="switchAuthTab('register')">Register</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="loginEmail">Email Address *</label>
+          <input type="email" id="loginEmail" required placeholder="Enter your email" />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password *</label>
+          <input type="password" id="loginPassword" required placeholder="Enter your password" />
+        </div>
+        <div class="error-text error-spaced" id="loginError"></div>
+        <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+        <button type="button" class="btn btn-secondary btn-full btn-spaced" onclick="quickFillDemo()">
+          Fill Demo Credentials
+        </button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" class="hidden" onsubmit="handleRegister(event)">
+        <div class="form-group">
+          <label for="regName">Full Name *</label>
+          <input type="text" id="regName" required placeholder="e.g., Maria Santos" />
+        </div>
+        <div class="form-group">
+          <label for="regEmail">Email Address *</label>
+          <input type="email" id="regEmail" required placeholder="e.g., seankanye@email.com" />
+        </div>
+        <div class="form-group">
+          <label for="regPhone">Mobile Number (11 digits) *</label>
+         <input type="text" pattern="\d{11}" maxlength="11" oninput="this.value = this.value.replace(/[^0-9]/g, '');" placeholder="09123456789">
+        </div>
+        <div class="form-group">
+          <label for="regAddress">Default Address *</label>
+          <input type="text" id="regAddress" required placeholder="Street, Barangay, City" />
+        </div>
+        <div class="form-group">
+          <label for="regPassword">Create Password (min. 6 chars) *</label>
+          <input type="password" id="regPassword" required placeholder="Create password" />
+        </div>
+        <div class="error-text error-spaced" id="registerError"></div>
+        <button type="submit" class="btn btn-success btn-full">Create Customer Account</button>
+      </form>
     </div>
-</div>
+  </div>
 
-<div class="container my-5" id="register">
-
-    <div class="card shadow-sm">
-
-        <div class="card-header bg-primary text-white">
-            Student Registration Form
-        </div>
-
-        <div class="card-body">
-
-            <form id="registrationForm">
-
-                <div class="row">
-
-                    <div class="col-md-6 mb-3">
-                        <label for="fullname" class="form-label">
-                            Full Name
-                        </label>
-
-                        <input type="text" id="fullname"
-                            class="form-control"
-                            placeholder="Enter your name" required>
-                    </div>
-
-
-                    <div class="col-md-6 mb-3">
-                        <label for="email" class="form-label">
-                            Email Address
-                        </label>
-
-                        <input type="email" id="email"
-                            class="form-control"
-                            placeholder="Enter your email" required>
-                    </div>
-
-
-                    <div class="col-md-6 mb-3">
-                        <label for="studentid" class="form-label">
-                            Student ID
-                        </label>
-
-                        <input type="text" id="studentid"
-                            class="form-control"
-                            placeholder="Enter student ID" required>
-                    </div>
-
-
-                    <div class="col-md-6 mb-3">
-                        <label for="course" class="form-label">
-                            Course
-                        </label>
-
-                        <select id="course" class="form-select" required>
-
-                            <option value="">Select Course</option>
-                            <option>BS Information Systems</option>
-                            <option>BS Information Technology</option>
-                            <option>BS Computer Science</option>
-
-                        </select>
-                    </div>
-
-                </div>
-
-                <button type="submit" class="btn btn-primary">
-                    Submit Registration
-                </button>
-
-                <button type="reset" class="btn btn-secondary">
-                    Clear
-                </button>
-
-            </form>
-
-            <p id="message" class="mt-3"></p>
-
-        </div>
+  <!-- ==================== ORDER DETAILS / EDIT MODAL ==================== -->
+  <div class="modal-backdrop" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="orderModalTitle">Order Details</h3>
+        <button class="close-modal" onclick="closeOrderModal()" aria-label="Close modal">&times;</button>
+      </div>
+      <div id="orderModalBody"></div>
     </div>
+  </div>
 
-</div>
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-<footer class="bg-dark text-white text-center p-3">
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p><strong>Kanyummy Online Food Delivery System</strong> &copy; 2026 | Student Web Development Project</p>
+    </div>
+  </footer>
 
-    <p class="mb-0">
-        © 2026 Student Portal | BSIS Phase 3
-    </p>
-
-</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-
-<script src="script.js"></script>
-
-</body>
-</html>
-
+  <script src="script.js"></script>
 </body>
 </html>
